@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ぽっちゃりパンダ 面接入力フォーム</title>
+<style>
+:root {
+--bg: #faf6ee;
+--surface: #ffffff;
+--ink: #2b2620;
+--ink-soft: #6b6257;
+--line: #ddd3c2;
+--mustard: #f0c75e;
+--mustard-deep: #d9a92e;
+--band: #bcd3e4;
+--band-ink: #22384a;
+--accent: #06c755;
+--accent-ink: #ffffff;
+--danger: #c0392b;
+--chip-bg: #f3ecdd;
+--chip-on: #22384a;
+--chip-on-ink: #ffffff;
+--input-bg: #fffdf8;
+--shadow: 0 1px 3px rgba(60, 48, 20,.10);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #1d1a16;
+--surface: #2a2620;
+--ink: #f2ecdf;
+--ink-soft: #b3a893;
+--line: #4a4234;
+--mustard: #d9a92e;
+--mustard-deep: #b98d1f;
+--band: #33506b;
+--band-ink: #dcebf7;
+--chip-bg: #3a342a;
+--chip-on: #bcd3e4;
+--chip-on-ink: #16222d;
+--input-bg: #241f19;
+--shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+font-size: 16px;
+line-height: 1.55;
+padding-bottom: 110px;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 14px;}
+
+header.hero {
+background: var(--mustard);
+border-bottom: 3px solid var(--mustard-deep);
+padding: 20px 14px 16px;
+text-align: center;
+}
+header.hero.panda { font-size: 40px; line-height: 1;}
+header.hero h1 { margin: 6px 0 2px; font-size: 24px; letter-spacing:.04em; color: #2b2620;}
+header.hero p { margin: 0; font-size: 13.5px; color: #5c4a12;}
+
+section.card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 10px;
+box-shadow: var(--shadow);
+margin: 16px 0;
+overflow: hidden;
+}
+section.card > h2 {
+margin: 0;
+background: var(--band);
+color: var(--band-ink);
+font-size: 16px;
+padding: 10px 14px;
+letter-spacing:.05em;
+}
+section.card.gold > h2 { background: var(--mustard); color: #2b2620;}
+.body { padding: 14px; display: grid; gap: 16px;}
+
+.field label,.field.flabel {
+display: block;
+font-weight: 700;
+font-size: 14.5px;
+margin-bottom: 6px;
+}
+.req { color: var(--danger); font-size: 12px; font-weight: 700; margin-left: 6px; vertical-align: 2px;}
+.hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px;}
+input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="date"], textarea {
+width: 100%;
+min-height: 48px;
+padding: 10px 12px;
+font-size: 16px;
+font-family: inherit;
+color: var(--ink);
+background: var(--input-bg);
+border: 1.5px solid var(--line);
+border-radius: 8px;
+appearance: none;
+}
+textarea { min-height: 84px; resize: vertical; line-height: 1.5;}
+input:focus, textarea:focus { outline: 2px solid var(--mustard-deep); outline-offset: 1px; border-color: var(--mustard-deep);}
+input.invalid, textarea.invalid { border-color: var(--danger); outline-color: var(--danger);}
+.err-msg { display: none; color: var(--danger); font-size: 13px; margin-top: 4px; font-weight: 600;}
+.err-msg.show { display: block;}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px;}
+.chip {
+min-height: 44px;
+padding: 8px 16px;
+font-size: 15px;
+font-family: inherit;
+font-weight: 600;
+color: var(--ink);
+background: var(--chip-bg);
+border: 1.5px solid var(--line);
+border-radius: 999px;
+cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on);}
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+.sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;}
+.sizes.mini label { font-size: 12.5px; text-align: center;}
+.sizes input { text-align: center; padding: 10px 4px;}
+.money { display: grid; gap: 10px;}
+.money.mrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+.money.mrow span { font-size: 15px; white-space: nowrap;}
+.money input { width: 96px; text-align: right;}
+.age-note { font-size: 14px; color: var(--ink-soft); margin-top: 6px; min-height: 1.4em;}
+.age-note strong { color: var(--ink);}
+
+details.preview {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 10px;
+margin: 16px 0;
+overflow: hidden;
+}
+details.preview summary {
+min-height: 48px;
+padding: 12px 14px;
+font-weight: 700;
+cursor: pointer;
+list-style: none;
+}
+details.preview summary::-webkit-details-marker { display: none;}
+details.preview pre {
+margin: 0;
+padding: 12px 14px 16px;
+border-top: 1px solid var(--line);
+white-space: pre-wrap;
+word-break: break-word;
+font-family: inherit;
+font-size: 14px;
+line-height: 1.6;
+}
+
+.actions { display: grid; gap: 10px; margin: 4px 0 8px;}
+.btn {
+min-height: 56px;
+border: none;
+border-radius: 10px;
+font-size: 17px;
+font-weight: 800;
+font-family: inherit;
+cursor: pointer;
+padding: 12px 16px;
+}
+.btn-line { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 6px rgba(6,199,85,.35);}
+.btn-line:active { filter: brightness(.93);}
+.btn-copy { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); font-size: 15px; min-height: 50px;}
+.toast {
+display: none;
+text-align: center;
+font-size: 14px;
+font-weight: 700;
+color: var(--accent);
+padding: 4px 0 0;
+}
+.toast.show { display: block;}
+.top-errors {
+display: none;
+background: #fdecea;
+border: 1.5px solid var(--danger);
+color: var(--danger);
+border-radius: 10px;
+padding: 12px 14px;
+font-size: 14px;
+font-weight: 600;
+margin: 16px 0 0;
+}
+@media (prefers-color-scheme: dark) {.top-errors { background: #3d2320;}}
+.top-errors.show { display: block;}
+footer.note { text-align: center; font-size: 12.5px; color: var(--ink-soft); padding: 6px 14px 0;}
+
+.btn-mail { background: var(--band); color: var(--band-ink); box-shadow: var(--shadow);}
+.btn-mail:active { filter: brightness(.95);}
+
+.sheet-area { margin: 16px 0;}
+.btn-sheet { width: 100%; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); font-size: 15px; min-height: 50px;}
+.sheet-wrap { margin-top: 12px;}
+.sheet {
+background: #ffffff;
+color: #222222;
+border: 2px solid #444444;
+padding: 10px;
+}
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed;}
+.sheet table + table { margin-top: 12px;}
+.sheet th,.sheet td {
+border: 1px solid #666666;
+padding: 6px 8px;
+font-size: 13px;
+line-height: 1.45;
+vertical-align: top;
+word-break: break-word;
+overflow-wrap: anywhere;
+}
+.sheet td { min-height: 30px;}
+.sheet.lab, .sheet th.lab { background: #bcd3e4; color: #22384a; font-weight: 700; text-align: center;}
+.sheet th.gold, .sheet td.gold { background: #f0c75e; color: #2b2620; font-weight: 700; text-align: center;}
+.sheet th.title { background: #f0c75e; color: #2b2620; font-size: 19px; font-weight: 800; text-align: center; letter-spacing:.05em; padding: 10px 8px;}
+.sheet .bank-head { background: #f0c75e; color: #2b2620; font-weight: 700; text-align: center;}
+.btn-print { width: 100%; margin-top: 12px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); font-size: 15px; min-height: 50px;}
+.sheet-hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 8px;}
+
+@media print {
+body { padding-bottom: 0; background: #ffffff;}
+header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-sheet, .btn-print, .sheet-hint { display: none !important;}
+.wrap { max-width: none; padding: 0;}
+.sheet-area { margin: 0;}
+.sheet-wrap { margin-top: 0;}
+.sheet { border: none; padding: 0;}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="panda" aria-hidden="true">🐼</div>
+<h1>ぽっちゃりパンダ</h1>
+<p>面接フォーム ― わかる範囲で入力してください</p>
+</header>
+
+<div class="wrap">
+<div class="top-errors" id="topErrors" role="alert"></div>
+
+<form id="form" novalidate>
+<!-- 基本情報 -->
+<section class="card">
+<h2>基本情報</h2>
+<div class="body">
+<div class="field">
+<label for="honmei">本名<span class="req">必須</span></label>
+<input type="text" id="honmei" autocomplete="name" placeholder="例）山田 花子" />
+<p class="err-msg" data-err="honmei">本名を入力してください</p>
+</div>
+<div class="field">
+<label for="birth">生年月日<span class="req">必須</span></label>
+<input type="date" id="birth" />
+<p class="age-note" id="ageNote"></p>
+<p class="err-msg" data-err="birth">生年月日を入力してください</p>
+</div>
+<div class="field">
+<label for="tel">電話番号<span class="req">必須</span></label>
+<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678" />
+<p class="err-msg" data-err="tel">電話番号を入力してください</p>
+</div>
+<div class="field">
+<label for="mail">メールアドレス</label>
+<input type="email" id="mail" autocomplete="email" inputmode="email" placeholder="例）example@mail.com" />
+</div>
+<div class="row2">
+<div class="field">
+<label for="job">職業</label>
+<input type="text" id="job" placeholder="例）会社員" />
+</div>
+<div class="field">
+<label for="station">最寄り駅</label>
+<input type="text" id="station" placeholder="例）池袋駅" />
+</div>
+</div>
+<div class="field">
+<label for="housemate">同居人</label>
+<input type="text" id="housemate" placeholder="例）一人暮らし／家族と同居" />
+</div>
+</div>
+</section>
+
+<!-- 応募について -->
+<section class="card">
+<h2>応募について</h2>
+<div class="body">
+<div class="field">
+<span class="flabel" id="siteLabel">見たサイト（1つ選んでください）</span>
+<div class="chips" role="group" aria-labelledby="siteLabel" id="siteChips">
+<button type="button" class="chip" data-single="site" aria-pressed="false">バニラ</button>
+<button type="button" class="chip" data-single="site" aria-pressed="false">いちごナビ</button>
+<button type="button" class="chip" data-single="site" aria-pressed="false">はじめての風俗</button>
+<button type="button" class="chip" data-single="site" aria-pressed="false">その他</button>
+</div>
+</div>
+<div class="field">
+<label for="siteItem">見た項目</label>
+<input type="text" id="siteItem" placeholder="例）求人ページの〇〇を見た" />
+</div>
+<div class="field">
+<span class="flabel" id="expLabel">業界経験（複数えらべます）</span>
+<div class="chips" role="group" aria-labelledby="expLabel" id="expChips">
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">箱ヘル</button>
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">デリヘル</button>
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">待ち合わせ</button>
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">エステ</button>
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">ソープ</button>
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">SM</button>
+<button type="button" class="chip" data-multi="exp" aria-pressed="false">未経験</button>
+</div>
+</div>
+<div class="field">
+<label for="pastShop">過去のお店</label>
+<input type="text" id="pastShop" placeholder="経験がある方はお店の名前など" />
+</div>
+<div class="field">
+<span class="flabel">希望金額</span>
+<div class="money">
+<div class="mrow">
+<span>希望：1日</span>
+<input type="number" id="moneyDay" inputmode="numeric" min="0" max="999" aria-label="希望金額 1日" />
+<span>万円</span>
+</div>
+<div class="mrow">
+<span>　　　毎月</span>
+<input type="number" id="moneyMonth" inputmode="numeric" min="0" max="9999" aria-label="希望金額 毎月" />
+<span>万円</span>
+</div>
+<div class="mrow">
+<span>早急にお金が必要：</span>
+<input type="text" id="moneyWhen" placeholder="いつまで" aria-label="お金が必要な時期" style="width:120px; text-align:left;" />
+<span>までに</span>
+<input type="number" id="moneyNeed" inputmode="numeric" min="0" max="9999" aria-label="必要な金額" />
+<span>万円</span>
+</div>
+</div>
+</div>
+<div class="field">
+<label for="purpose">稼ぐ目的</label>
+<input type="text" id="purpose" placeholder="例）生活費／貯金／学費 など" />
+</div>
+</div>
+</section>
+
+<!-- プロフィール -->
+<section class="card gold">
+<h2>プロフィール（お店のページ用）</h2>
+<div class="body">
+<div class="row2">
+<div class="field">
+<label for="genji">源氏名</label>
+<input type="text" id="genji" placeholder="例）はな" />
+</div>
+<div class="field">
+<label for="pageAge">年齢</label>
+<input type="number" id="pageAge" inputmode="numeric" min="18" max="99" placeholder="例）24" />
+</div>
+</div>
+<div class="field">
+<span class="flabel">身長・3サイズ（cm）</span>
+<div class="sizes">
+<div class="mini field">
+<label for="height">身長</label>
+<input type="number" id="height" inputmode="numeric" min="100" max="220" placeholder="155" />
+</div>
+<div class="mini field">
+<label for="bust">バスト</label>
+<input type="number" id="bust" inputmode="numeric" min="50" max="200" placeholder="90" />
+</div>
+<div class="mini field">
+<label for="waist">ウエスト</label>
+<input type="number" id="waist" inputmode="numeric" min="40" max="200" placeholder="70" />
+</div>
+<div class="mini field">
+<label for="hip">ヒップ</label>
+<input type="number" id="hip" inputmode="numeric" min="50" max="200" placeholder="92" />
+</div>
+</div>
+</div>
+<div class="field">
+<span class="flabel" id="bloodLabel">血液型</span>
+<div class="chips" role="group" aria-labelledby="bloodLabel">
+<button type="button" class="chip" data-single="blood" aria-pressed="false">A型</button>
+<button type="button" class="chip" data-single="blood" aria-pressed="false">B型</button>
+<button type="button" class="chip" data-single="blood" aria-pressed="false">O型</button>
+<button type="button" class="chip" data-single="blood" aria-pressed="false">AB型</button>
+<button type="button" class="chip" data-single="blood" aria-pressed="false">不明</button>
+</div>
+</div>
+<div class="field">
+<label for="from">出身地</label>
+<input type="text" id="from" placeholder="例）東京都" />
+</div>
+<div class="row2">
+<div class="field">
+<label for="hobby">趣味</label>
+<input type="text" id="hobby" placeholder="例）映画鑑賞" />
+</div>
+<div class="field">
+<label for="skill">特技</label>
+<input type="text" id="skill" placeholder="例）料理" />
+</div>
+</div>
+<div class="field">
+<label for="charm">チャームポイント</label>
+<input type="text" id="charm" placeholder="例）笑顔" />
+</div>
+<div class="field">
+<label for="food">好きな食べ物</label>
+<input type="text" id="food" placeholder="例）ラーメン" />
+</div>
+<div class="field">
+<label for="catchcopy">キャッチコピー</label>
+<input type="text" id="catchcopy" placeholder="あなたを表す一言" />
+</div>
+<div class="field">
+<label for="intro">自己紹介</label>
+<textarea id="intro" placeholder="自己紹介を書いてください"></textarea>
+</div>
+<div class="field">
+<label for="message">お客様へ一言</label>
+<textarea id="message" placeholder="お客様へのメッセージ"></textarea>
+</div>
+<div class="field">
+<label for="area">活動エリア</label>
+<input type="text" id="area" placeholder="例）池袋・新宿エリア" />
+</div>
+</div>
+</section>
+
+<!-- 銀行口座 -->
+<section class="card gold">
+<h2>銀行口座（お給料の振込先）</h2>
+<div class="body">
+<div class="row2">
+<div class="field">
+<label for="bankName">銀行名</label>
+<input type="text" id="bankName" placeholder="例）〇〇銀行" />
+</div>
+<div class="field">
+<label for="bankBranch">支店名</label>
+<input type="text" id="bankBranch" placeholder="例）池袋支店" />
+</div>
+</div>
+<div class="field">
+<label for="bankNum">口座番号</label>
+<input type="text" id="bankNum" inputmode="numeric" maxlength="8" placeholder="例）1234567" />
+<p class="hint">数字のみ・最大8ケタ</p>
+</div>
+<div class="field">
+<label for="bankHolder">口座名義（カナ）</label>
+<input type="text" id="bankHolder" placeholder="例）ヤマダ ハナコ" />
+</div>
+</div>
+</section>
+
+<!-- 備考 -->
+<section class="card">
+<h2>備考</h2>
+<div class="body">
+<div class="field">
+<label for="memo">伝えたいこと・質問など</label>
+<textarea id="memo" placeholder="自由に書いてください"></textarea>
+</div>
+</div>
+</section>
+</form>
+
+<details class="preview" id="previewBox">
+<summary>送信内容を確認する ▾</summary>
+<pre id="previewText"></pre>
+</details>
+
+<div class="sheet-area">
+<button type="button" class="btn btn-sheet" id="sheetBtn" aria-expanded="false">記入済みシートを見る（元の用紙の形）</button>
+<div class="sheet-wrap" id="sheetWrap" hidden>
+<div class="sheet" id="sheet"></div>
+<p class="sheet-hint">お店に渡すときは、このシートのスクリーンショットをLINEやメールで送ってください。ブラウザの共有・印刷メニューから印刷すると、このシートだけが印刷／PDF保存できます。</p>
+</div>
+</div>
+
+<div class="actions">
+<a class="btn btn-line" id="sendLine" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">LINEで送る</a>
+<a class="btn btn-mail" id="sendMail" href="mailto:job@pp-panda.jp" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">メールで送る</a>
+<button type="button" class="btn btn-copy" id="copyBtn">内容をコピーする</button>
+<p class="toast" id="toast">コピーしました ✓ そのままLINEやメールに貼り付けて送ってください</p>
+</div>
+
+<footer class="note">「LINEで送る」を押すとLINEアプリが、「メールで送る」を押すとメールアプリ（宛先：job@pp-panda.jp）が開きます。内容を確認して送信してください。</footer>
+</div>
+
+<script>
+(function () {
+"use strict";
+var $ = function (id) { return document.getElementById(id);};
+
+// ---- chips ----
+function chipValue(group) {
+var on = document.querySelectorAll('[data-single="' + group + '"][aria-pressed="true"]');
+return on.length? on[0].textContent.trim(): "";
+}
+function chipValues(group) {
+var out = [];
+document.querySelectorAll('[data-multi="' + group + '"][aria-pressed="true"]').forEach(function (c) {
+out.push(c.textContent.trim());
+});
+return out;
+}
+document.querySelectorAll(".chip").forEach(function (chip) {
+chip.addEventListener("click", function () {
+var single = chip.getAttribute("data-single");
+if (single) {
+var was = chip.getAttribute("aria-pressed") === "true";
+document.querySelectorAll('[data-single="' + single + '"]').forEach(function (c) {
+c.setAttribute("aria-pressed", "false");
+});
+chip.setAttribute("aria-pressed", was? "false": "true");
+} else {
+chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true"? "false": "true");
+}
+refreshPreview();
+});
+});
+
+// ---- age from birthdate ----
+function calcAge() {
+var v = $("birth").value;
+var note = $("ageNote");
+if (!v) { note.textContent = ""; return "";}
+var b = new Date(v + "T00:00:00");
+if (isNaN(b.getTime())) { note.textContent = ""; return "";}
+var now = new Date();
+var age = now.getFullYear() - b.getFullYear();
+var m = now.getMonth() - b.getMonth();
+if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
+if (age < 0 || age > 120) { note.textContent = ""; return "";}
+note.innerHTML = "現在の年齢：<strong>" + age + "歳</strong>";
+return String(age);
+}
+$("birth").addEventListener("change", function () { calcAge(); refreshPreview();});
+$("birth").addEventListener("input", function () { calcAge(); refreshPreview();});
+
+// ---- bank number: digits only, max 8 ----
+var bankNum = $("bankNum"), lastBank = "";
+bankNum.addEventListener("input", function () {
+var digits = bankNum.value.replace(/[^0-9]/g, "");
+if (bankNum.value.length > 9 && digits.length > 8) { bankNum.value = lastBank; return;}
+digits = digits.slice(0, 8);
+bankNum.value = digits;
+lastBank = digits;
+refreshPreview();
+});
+
+// ---- gather + compose ----
+function val(id) { return $(id).value.trim();}
+function buildMessage() {
+var lines = [];
+lines.push("ぽっちゃりパンダ");
+lines.push("");
+lines.push("■基本情報");
+var age = calcAge();
+if (val("honmei")) lines.push("本名：" + val("honmei"));
+if (val("birth")) {
+var p = val("birth").split("-");
+lines.push("生年月日：" + p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日" + (age? "（" + age + "歳）": ""));
+}
+if (val("tel")) lines.push("電話番号：" + val("tel"));
+if (val("mail")) lines.push("メアド：" + val("mail"));
+if (val("job")) lines.push("職業：" + val("job"));
+if (val("station")) lines.push("最寄り：" + val("station"));
+if (val("housemate")) lines.push("同居人：" + val("housemate"));
+
+var site = chipValue("site");
+var exp = chipValues("exp");
+if (site || val("siteItem") || exp.length || val("pastShop") || val("moneyDay") || val("moneyMonth") || val("moneyWhen") || val("moneyNeed") || val("purpose")) {
+lines.push("");
+lines.push("■応募について");
+if (site) lines.push("見たサイト：" + site);
+if (val("siteItem")) lines.push("見た項目：" + val("siteItem"));
+if (exp.length) lines.push("業界経験：" + exp.join("・"));
+if (val("pastShop")) lines.push("過去のお店：" + val("pastShop"));
+var money = [];
+if (val("moneyDay")) money.push("1日 " + val("moneyDay") + "万円");
+if (val("moneyMonth")) money.push("毎月 " + val("moneyMonth") + "万円");
+if (money.length) lines.push("希望金額：" + money.join("／"));
+if (val("moneyWhen") || val("moneyNeed")) {
+lines.push("早急にお金が必要：" + (val("moneyWhen") || "―") + "までに " + (val("moneyNeed")? val("moneyNeed") + "万円": "―"));
+}
+if (val("purpose")) lines.push("稼ぐ目的：" + val("purpose"));
+}
+
+var sizes = [];
+if (val("height")) sizes.push("身長 " + val("height") + "cm");
+if (val("bust")) sizes.push("B" + val("bust"));
+if (val("waist")) sizes.push("W" + val("waist"));
+if (val("hip")) sizes.push("H" + val("hip"));
+var blood = chipValue("blood");
+if (val("genji") || val("pageAge") || sizes.length || blood || val("from") || val("hobby") || val("skill") || val("charm") || val("food") || val("catchcopy") || val("intro") || val("message") || val("area")) {
+lines.push("");
+lines.push("■プロフィール");
+if (val("genji")) lines.push("源氏名：" + val("genji"));
+if (val("pageAge")) lines.push("年齢：" + val("pageAge") + "歳");
+if (sizes.length) lines.push("サイズ：" + sizes.join(" / "));
+if (blood) lines.push("血液型：" + blood);
+if (val("from")) lines.push("出身地：" + val("from"));
+if (val("hobby")) lines.push("趣味：" + val("hobby"));
+if (val("skill")) lines.push("特技：" + val("skill"));
+if (val("charm")) lines.push("チャームポイント：" + val("charm"));
+if (val("food")) lines.push("好きな食べ物：" + val("food"));
+if (val("catchcopy")) lines.push("キャッチコピー：" + val("catchcopy"));
+if (val("intro")) lines.push("自己紹介：" + val("intro"));
+if (val("message")) lines.push("お客様へ一言：" + val("message"));
+if (val("area")) lines.push("活動エリア：" + val("area"));
+}
+
+if (val("bankName") || val("bankBranch") || val("bankNum") || val("bankHolder")) {
+lines.push("");
+lines.push("■銀行口座");
+if (val("bankName")) lines.push("銀行名：" + val("bankName"));
+if (val("bankBranch")) lines.push("支店名：" + val("bankBranch"));
+if (val("bankNum")) lines.push("口座番号：" + val("bankNum"));
+if (val("bankHolder")) lines.push("口座名義（カナ）：" + val("bankHolder"));
+}
+
+if (val("memo")) {
+lines.push("");
+lines.push("■備考");
+lines.push(val("memo"));
+}
+return lines.join("\n");
+}
+
+// ---- filled sheet (original paper layout) ----
+function esc(s) {
+return String(s).replace(/[&<>"']/g, function (c) {
+return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+});
+}
+function buildSheet() {
+var age = calcAge();
+var birthTxt = "";
+if (val("birth")) {
+var p = val("birth").split("-");
+birthTxt = p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日" + (age? "（" + age + "歳）": "");
+}
+var now = new Date();
+var today = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日";
+var moneyParts = [];
+if (val("moneyDay")) moneyParts.push("希望：一日（" + esc(val("moneyDay")) + "）万円");
+if (val("moneyMonth")) moneyParts.push("毎月（" + esc(val("moneyMonth")) + "）万円");
+var moneyTxt = moneyParts.join("・");
+if (val("moneyWhen") || val("moneyNeed")) {
+moneyTxt += (moneyTxt? "<br>": "") + "早急にお金が必要（" + esc(val("moneyWhen")) + "）までに（" + esc(val("moneyNeed")) + "）万円";
+}
+var sizeParts = [];
+if (val("height")) sizeParts.push("身長 " + esc(val("height")) + "cm");
+if (val("bust")) sizeParts.push("B" + esc(val("bust")));
+if (val("waist")) sizeParts.push("W" + esc(val("waist")));
+if (val("hip")) sizeParts.push("H" + esc(val("hip")));
+var exp = chipValues("exp").map(esc).join("・");
+var blood = esc(chipValue("blood"));
+var site = esc(chipValue("site"));
+
+var h = "";
+h += '<table><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup>';
+h += '<tr><th class="title" colspan="2" rowspan="2">ぽっちゃりパンダ（🐼）</th><th class="gold">スタッフ</th><th class="gold">日付</th></tr>';
+h += '<tr><td></td><td>' + today + '</td></tr>';
+h += '<tr><th class="lab">本名</th><td>' + esc(val("honmei")) + '</td><th class="lab">職業</th><td>' + esc(val("job")) + '</td></tr>';
+h += '<tr><th class="lab">生年月日</th><td>' + esc(birthTxt) + '</td><th class="lab">年齢</th><td>' + (age? age + "歳": "") + '</td></tr>';
+h += '<tr><th class="lab">電話番号</th><td>' + esc(val("tel")) + '</td><th class="lab">最寄り</th><td>' + esc(val("station")) + '</td></tr>';
+h += '<tr><th class="lab">メアド</th><td>' + esc(val("mail")) + '</td><th class="lab">同居人</th><td>' + esc(val("housemate")) + '</td></tr>';
+h += '<tr><th class="lab">見たサイト</th><td>' + site + '</td><th class="lab">見た項目</th><td>' + esc(val("siteItem")) + '</td></tr>';
+h += '<tr><th class="lab">業界経験</th><td>' + exp + '</td><th class="lab">過去のお店</th><td>' + esc(val("pastShop")) + '</td></tr>';
+h += '<tr><th class="lab">希望金額</th><td>' + moneyTxt + '</td><th class="lab">稼ぐ目的</th><td>' + esc(val("purpose")) + '</td></tr>';
+h += '</table>';
+
+h += '<table><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup>';
+h += '<tr><th class="gold">源氏名</th><td>' + esc(val("genji")) + '</td><th class="gold">年齢</th><td>' + (val("pageAge")? esc(val("pageAge")) + "歳": "") + '</td></tr>';
+h += '<tr><th class="gold">身長3サイズ</th><td>' + sizeParts.join("　") + '</td><th class="gold">血液型</th><td>' + blood + '</td></tr>';
+h += '<tr><th class="gold">出身地</th><td>' + esc(val("from")) + '</td><td class="bank-head" colspan="2">銀行口座</td></tr>';
+h += '<tr><th class="gold">趣味</th><td>' + esc(val("hobby")) + '</td><th class="gold">銀行名</th><td>' + esc(val("bankName")) + '</td></tr>';
+h += '<tr><th class="gold">特技</th><td>' + esc(val("skill")) + '</td><th class="gold">支店名</th><td>' + esc(val("bankBranch")) + '</td></tr>';
+h += '<tr><th class="gold">チャームポイント</th><td>' + esc(val("charm")) + '</td><th class="gold">口座番号</th><td>' + esc(val("bankNum")) + '</td></tr>';
+h += '<tr><th class="gold">好きな食べ物</th><td>' + esc(val("food")) + '</td><th class="gold">口座名義（カナ）</th><td>' + esc(val("bankHolder")) + '</td></tr>';
+h += '<tr><th class="gold">キャッチコピー</th><td colspan="3">' + esc(val("catchcopy")) + '</td></tr>';
+h += '<tr><th class="gold">自己紹介</th><td colspan="3">' + esc(val("intro")) + '</td></tr>';
+h += '<tr><th class="gold">お客様へ一言</th><td colspan="3">' + esc(val("message")) + '</td></tr>';
+h += '<tr><th class="gold">活動エリア</th><td colspan="3">' + esc(val("area")) + '</td></tr>';
+h += '<tr><th class="gold">備考</th><td colspan="3">' + esc(val("memo")) + '</td></tr>';
+h += '</table>';
+$("sheet").innerHTML = h;
+}
+
+function refreshPreview() {
+var msg = buildMessage();
+$("previewText").textContent = msg;
+$("sendLine").href = "https://line.me/R/msg/text/?" + encodeURIComponent(msg);
+var subject = "ぽっちゃりパンダ 面接フォーム" + (val("honmei")? "（" + val("honmei") + "）": "");
+$("sendMail").href = "mailto:job@pp-panda.jp?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+buildSheet();
+}
+
+// live preview on any input
+document.querySelectorAll("input, textarea").forEach(function (el) {
+el.addEventListener("input", refreshPreview);
+});
+refreshPreview();
+
+// ---- validation ----
+function validate() {
+var missing = [];
+[["honmei", "本名"], ["birth", "生年月日"], ["tel", "電話番号"]].forEach(function (pair) {
+var el = $(pair[0]);
+var bad =!el.value.trim();
+el.classList.toggle("invalid", bad);
+var msg = document.querySelector('[data-err="' + pair[0] + '"]');
+if (msg) msg.classList.toggle("show", bad);
+if (bad) missing.push(pair[1]);
+});
+var box = $("topErrors");
+if (missing.length) {
+box.textContent = "未入力の必須項目があります：" + missing.join("・");
+box.classList.add("show");
+box.scrollIntoView({ behavior: "smooth", block: "center"});
+return false;
+}
+box.classList.remove("show");
+return true;
+}
+["honmei", "birth", "tel"].forEach(function (id) {
+$(id).addEventListener("input", function () {
+if ($(id).value.trim()) {
+$(id).classList.remove("invalid");
+var msg = document.querySelector('[data-err="' + id + '"]');
+if (msg) msg.classList.remove("show");
+}
+});
+});
+
+// ---- actions ----
+$("sendLine").addEventListener("click", function (e) {
+if (!validate()) { e.preventDefault(); }
+});
+
+$("sendMail").addEventListener("click", function (e) {
+if (!validate()) { e.preventDefault(); }
+});
+
+$("sheetBtn").addEventListener("click", function () {
+var wrap = $("sheetWrap");
+var open = wrap.hidden;
+wrap.hidden = !open;
+$("sheetBtn").setAttribute("aria-expanded", open? "true": "false");
+$("sheetBtn").textContent = open? "記入済みシートを閉じる": "記入済みシートを見る（元の用紙の形）";
+if (open) buildSheet();
+});
+
+
+$("copyBtn").addEventListener("click", function () {
+if (!validate()) return;
+var text = buildMessage();
+var done = function () {
+var t = $("toast");
+t.classList.add("show");
+setTimeout(function () { t.classList.remove("show");}, 4000);
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+});
+function fallbackCopy(text) {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy");} catch (e) {}
+document.body.removeChild(ta);
+}
+
+// prevent accidental form submit (Enter key)
+$("form").addEventListener("submit", function (e) { e.preventDefault();});
+})();
+</script>
+</body>
+</html>
