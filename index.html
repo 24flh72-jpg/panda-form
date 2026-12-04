@@ -210,27 +210,31 @@ footer.note { text-align: center; font-size: 12.5px; color: var(--ink-soft); pad
 .sheet-area { margin: 16px 0;}
 .btn-sheet { width: 100%; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); font-size: 15px; min-height: 50px;}
 .sheet-wrap { margin-top: 12px;}
+.sheet-scale { overflow: hidden;}
 .sheet {
 background: #ffffff;
 color: #222222;
 border: 2px solid #444444;
-padding: 10px;
+padding: 14px;
+width: 794px;
+min-height: 1122px;
+transform-origin: top left;
 }
 .sheet table { width: 100%; border-collapse: collapse; table-layout: fixed;}
 .sheet table + table { margin-top: 12px;}
 .sheet th,.sheet td {
 border: 1px solid #666666;
-padding: 6px 8px;
-font-size: 13px;
+padding: 8px 10px;
+font-size: 13.5px;
 line-height: 1.45;
 vertical-align: top;
 word-break: break-word;
 overflow-wrap: anywhere;
 }
-.sheet td { min-height: 30px;}
+.sheet td { height: 40px;}
 .sheet.lab, .sheet th.lab { background: #bcd3e4; color: #22384a; font-weight: 700; text-align: center;}
 .sheet th.gold, .sheet td.gold { background: #f0c75e; color: #2b2620; font-weight: 700; text-align: center;}
-.sheet th.title { background: #f0c75e; color: #2b2620; font-size: 19px; font-weight: 800; text-align: center; letter-spacing:.05em; padding: 10px 8px;}
+.sheet th.title { background: #f0c75e; color: #2b2620; font-size: 22px; font-weight: 800; text-align: center; letter-spacing:.05em; padding: 12px 8px;}
 .sheet .bank-head { background: #f0c75e; color: #2b2620; font-weight: 700; text-align: center;}
 .btn-print { width: 100%; margin-top: 12px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); font-size: 15px; min-height: 50px;}
 .sheet-hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 8px;}
@@ -284,7 +288,8 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 .wrap { max-width: none; padding: 0;}
 .sheet-area { margin: 0;}
 .sheet-wrap { margin-top: 0;}
-.sheet { border: none; padding: 0;}
+.sheet-scale { height: auto !important; overflow: visible;}
+.sheet { border: none; padding: 0; width: 100%; min-height: 0; transform: none !important;}
 .sheet th,.sheet td { font-size: 13.5px; padding: 7px 9px;}
 .sheet th.title { font-size: 24px; padding: 12px 8px;}
 }
@@ -540,12 +545,14 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 <div class="sheet-area">
 <button type="button" class="btn btn-sheet" id="sheetBtn" aria-expanded="false">記入済みシートを見る（元の用紙の形）</button>
 <div class="sheet-wrap" id="sheetWrap" hidden>
+<div class="sheet-scale" id="sheetScale">
 <div class="sheet" id="sheet"></div>
+</div>
 <div class="sheet-tools">
 <button type="button" class="btn btn-img" id="sheetImgBtn">シートを画像で送る</button>
 <p class="toast" id="imgToast" role="status"></p>
 </div>
-<p class="sheet-hint">「シートを画像で送る」を押すと、入力済みシートの画像をLINEやメールでそのまま送れます。印刷は、ブラウザの共有・印刷メニューからこのシートを開いて印刷すると、元の用紙と同じA4サイズ（縦）でシートだけが出ます。</p>
+<p class="sheet-hint">シートは元の用紙と同じA4判（縦）の形・レイアウトで作られます。「シートを画像で送る」で送った画像もA4判の形なので、そのまま印刷すれば元の用紙と同じ大きさ・並びで出ます。ブラウザの共有・印刷メニューから印刷する場合も、A4サイズでシートだけが出ます。</p>
 </div>
 </div>
 
@@ -810,7 +817,31 @@ h += '<tr><th class="gold">活動エリア</th><td colspan="3">' + esc(val("area
 h += '<tr><th class="gold">備考</th><td colspan="3">' + esc(val("memo")) + '</td></tr>';
 h += '</table>';
 $("sheet").innerHTML = h;
+fitSheet();
 }
+
+// The sheet is laid out at A4 width (794px) so the image and the printout
+// match the original paper. On screen it is scaled down to fit the device.
+function fitSheet() {
+var wrap = $("sheetWrap");
+var scaleBox = $("sheetScale");
+var sheet = $("sheet");
+if (!wrap || wrap.hidden || !scaleBox || !sheet) return;
+var avail = scaleBox.clientWidth;
+if (!avail) return;
+var w = sheet.offsetWidth;
+var h = sheet.offsetHeight;
+if (!w || !h) return;
+var s = avail / w;
+if (s >= 1) {
+sheet.style.transform = "";
+scaleBox.style.height = "";
+} else {
+sheet.style.transform = "scale(" + s + ")";
+scaleBox.style.height = Math.ceil(h * s) + "px";
+}
+}
+window.addEventListener("resize", fitSheet);
 
 function refreshPreview() {
 var msg = buildMessage();
@@ -1000,7 +1031,16 @@ btn.disabled = true;
 var origLabel = btn.textContent;
 btn.textContent = "画像を作成中…";
 buildSheet();
-html2canvas($("sheet"), { scale: 3, backgroundColor: "#ffffff", logging: false }).then(function (canvas) {
+var sheetEl = $("sheet");
+var scaleBoxEl = $("sheetScale");
+var prevTransform = sheetEl.style.transform;
+var prevBoxHeight = scaleBoxEl.style.height;
+sheetEl.style.transform = "none";
+scaleBoxEl.style.height = "";
+html2canvas(sheetEl, { scale: 3, backgroundColor: "#ffffff", logging: false }).then(function (canvas) {
+sheetEl.style.transform = prevTransform;
+scaleBoxEl.style.height = prevBoxHeight;
+fitSheet();
 btn.disabled = false;
 btn.textContent = origLabel;
 if (!canvas.toBlob) {
@@ -1029,6 +1069,9 @@ imgToast("シートの画像を保存しました ✓ LINEやメールに添付�
 }
 }, "image/png");
 }).catch(function () {
+sheetEl.style.transform = prevTransform;
+scaleBoxEl.style.height = prevBoxHeight;
+fitSheet();
 btn.disabled = false;
 btn.textContent = origLabel;
 imgToast("画像を作成できませんでした。シートのスクリーンショットを送ってください");
