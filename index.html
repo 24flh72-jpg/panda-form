@@ -84,15 +84,71 @@ padding: 10px 14px;
 letter-spacing:.05em;
 }
 section.card.gold > h2 { background: var(--mustard); color: #2b2620;}
+section.card > h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;}
+.sec-note { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; padding: 3px 8px; border-radius: 999px; line-height: 1.3; white-space: nowrap;}
+.sec-note-req { background: var(--danger); color: #fff;}
+.sec-note-opt { background: rgba(255,255,255,.65); color: var(--band-ink); border: 1px solid rgba(34,56,74,.18);}
+.card.gold .sec-note-opt { background: rgba(255,255,255,.55); color: #5c4a12; border-color: rgba(92,74,18,.18);}
+@media (prefers-color-scheme: dark) {
+.sec-note-opt { background: rgba(255,255,255,.12); color: var(--band-ink); border-color: rgba(255,255,255,.15);}
+.card.gold .sec-note-opt { color: #2b2620;}
+}
 .body { padding: 14px; display: grid; gap: 16px;}
 
-.field label,.field.flabel {
+.field label,.field .flabel {
 display: block;
 font-weight: 700;
 font-size: 14.5px;
 margin-bottom: 6px;
 }
-.req { color: var(--danger); font-size: 12px; font-weight: 700; margin-left: 6px; vertical-align: 2px;}
+.req,.opt {
+display: inline-block;
+font-size: 11px;
+font-weight: 800;
+line-height: 1;
+padding: 4px 7px;
+border-radius: 999px;
+margin-left: 7px;
+vertical-align: 2px;
+letter-spacing: .06em;
+white-space: nowrap;
+}
+.req { background: var(--danger); color: #fff; box-shadow: 0 1px 2px rgba(192,57,43,.25);}
+.opt { background: var(--chip-bg); color: var(--ink-soft); border: 1px solid var(--line); font-weight: 700;}
+.field.is-required { background: #fff7f5; border: 1px solid #f3d2cc; border-radius: 10px; padding: 10px 10px 12px; margin: -2px -2px;}
+@media (prefers-color-scheme: dark) {.field.is-required { background: #332422; border-color: #5c3530;}}
+.field.is-required input { border-color: #d9a49c; background: #fff;}
+@media (prefers-color-scheme: dark) {.field.is-required input { background: var(--input-bg); border-color: #7a4a44;}}
+.guide {
+background: var(--surface);
+border: 1.5px solid var(--mustard-deep);
+border-radius: 10px;
+padding: 13px 14px;
+margin-top: 16px;
+box-shadow: var(--shadow);
+}
+.guide-title { font-weight: 800; font-size: 15.5px; margin: 0 0 8px; display: flex; align-items: center; gap: 6px;}
+.guide ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.5;}
+.guide li { display: flex; align-items: flex-start; gap: 2px;}
+.guide .req,.guide .opt { margin-left: 0; margin-right: 2px; flex-shrink: 0; margin-top: 1px;}
+.guide-note { margin: 9px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5;}
+.req-status {
+border-radius: 10px;
+padding: 11px 13px;
+font-size: 14px;
+font-weight: 700;
+line-height: 1.5;
+margin: 16px 0 10px;
+border: 1.5px solid var(--line);
+background: var(--surface);
+}
+.req-status strong { font-size: 15px;}
+.req-status .dots { letter-spacing: 2px; margin-left: 4px;}
+.req-status.is-done { border-color: var(--accent); background: #eefaf2; color: #14532a;}
+@media (prefers-color-scheme: dark) {.req-status.is-done { background: #173324; color: #b9f5cd;}}
+.req-status.is-pending { border-color: #e8c9c3; background: #fff7f5;}
+@media (prefers-color-scheme: dark) {.req-status.is-pending { background: #332422;}}
+.optional-note { font-size: 12.5px; color: var(--ink-soft); margin: -6px 0 0; line-height: 1.5;}
 .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px;}
 input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="date"], textarea {
 width: 100%;
@@ -235,7 +291,7 @@ overflow-wrap: anywhere;
 
 @media print {
 body { padding-bottom: 0; background: #ffffff;}
-header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-sheet, .btn-print, .sheet-hint { display: none !important;}
+header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-sheet, .btn-print, .sheet-hint, .guide, .req-status { display: none !important;}
 .wrap { max-width: none; padding: 0;}
 .sheet-area { margin: 0;}
 .sheet-wrap { margin-top: 0;}
@@ -251,46 +307,54 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </header>
 
 <div class="wrap">
+<div class="guide" role="note" aria-label="入力の案内">
+<p class="guide-title">入力はかんたんです</p>
+<ul>
+<li><span class="req">必須</span><span><strong>この3つだけ</strong>入力すれば送信できます（本名・生年月日・電話番号）</span></li>
+<li><span class="opt">任意</span><span>空欄のままでOKです。わかる範囲・書きたいところだけで大丈夫です</span></li>
+</ul>
+<p class="guide-note">迷ったら、まず必須の3つだけ入れて下の送信ボタンまで進んでください。あとの項目はあとからでも伝えられます。</p>
+</div>
 <div class="top-errors" id="topErrors" role="alert"></div>
 
 <form id="form" novalidate>
 <!-- 基本情報 -->
 <section class="card">
-<h2>基本情報</h2>
+<h2>基本情報 <span class="sec-note sec-note-req">必須 3つあり</span></h2>
 <div class="body">
-<div class="field">
+<div class="field is-required">
 <label for="honmei">本名<span class="req">必須</span></label>
 <input type="text" id="honmei" autocomplete="name" placeholder="例）山田 花子" />
 <p class="err-msg" data-err="honmei">本名を入力してください</p>
 </div>
-<div class="field">
+<div class="field is-required">
 <label for="birth">生年月日<span class="req">必須</span></label>
 <input type="text" id="birth" inputmode="numeric" autocomplete="bday" maxlength="8" placeholder="例）19801001" />
 <p class="hint">数字8ケタで入力してください（西暦・月・日）。例：1980年10月1日生まれ → 19801001 ／ 日がわからない場合は末尾を00にできます（例：19801000）</p>
 <p class="age-note" id="ageNote"></p>
 <p class="err-msg" data-err="birth">生年月日を数字8ケタで入力してください（例：19801001）</p>
 </div>
-<div class="field">
+<div class="field is-required">
 <label for="tel">電話番号<span class="req">必須</span></label>
 <input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678" />
 <p class="err-msg" data-err="tel">電話番号を入力してください</p>
 </div>
 <div class="field">
-<label for="mail">メールアドレス</label>
+<label for="mail">メールアドレス<span class="opt">任意</span></label>
 <input type="email" id="mail" autocomplete="email" inputmode="email" placeholder="例）example@mail.com" />
 </div>
 <div class="row2">
 <div class="field">
-<label for="job">職業</label>
+<label for="job">職業<span class="opt">任意</span></label>
 <input type="text" id="job" placeholder="例）会社員" />
 </div>
 <div class="field">
-<label for="station">最寄り駅</label>
+<label for="station">最寄り駅<span class="opt">任意</span></label>
 <input type="text" id="station" placeholder="例）池袋駅" />
 </div>
 </div>
 <div class="field">
-<label for="housemate">同居人</label>
+<label for="housemate">同居人<span class="opt">任意</span></label>
 <input type="text" id="housemate" placeholder="例）一人暮らし／家族と同居" />
 </div>
 </div>
@@ -298,10 +362,11 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- 応募について -->
 <section class="card">
-<h2>応募について</h2>
+<h2>応募について <span class="sec-note sec-note-opt">すべて任意 ・ 空欄OK</span></h2>
 <div class="body">
+<p class="optional-note">このセクションはすべて任意です。わかるものだけ選んだり書いたりしてください。</p>
 <div class="field">
-<span class="flabel" id="siteLabel">見たサイト（1つ選んでください）</span>
+<span class="flabel" id="siteLabel">見たサイト（1つ選んでください）<span class="opt">任意</span></span>
 <div class="chips" role="group" aria-labelledby="siteLabel" id="siteChips">
 <button type="button" class="chip" data-single="site" aria-pressed="false">バニラ</button>
 <button type="button" class="chip" data-single="site" aria-pressed="false">いちごナビ</button>
@@ -310,11 +375,11 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 </div>
 <div class="field">
-<label for="siteItem">見た項目</label>
+<label for="siteItem">見た項目<span class="opt">任意</span></label>
 <input type="text" id="siteItem" placeholder="例）求人ページの〇〇を見た" />
 </div>
 <div class="field">
-<span class="flabel" id="expLabel">業界経験（複数えらべます）</span>
+<span class="flabel" id="expLabel">業界経験（複数えらべます）<span class="opt">任意</span></span>
 <div class="chips" role="group" aria-labelledby="expLabel" id="expChips">
 <button type="button" class="chip" data-multi="exp" aria-pressed="false">箱ヘル</button>
 <button type="button" class="chip" data-multi="exp" aria-pressed="false">デリヘル</button>
@@ -326,11 +391,11 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 </div>
 <div class="field">
-<label for="pastShop">過去のお店</label>
+<label for="pastShop">過去のお店<span class="opt">任意</span></label>
 <input type="text" id="pastShop" placeholder="経験がある方はお店の名前など" />
 </div>
 <div class="field">
-<span class="flabel">希望金額</span>
+<span class="flabel">希望金額<span class="opt">任意</span></span>
 <div class="money">
 <div class="mrow">
 <span>希望：1日</span>
@@ -352,7 +417,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 </div>
 <div class="field">
-<label for="purpose">稼ぐ目的</label>
+<label for="purpose">稼ぐ目的<span class="opt">任意</span></label>
 <input type="text" id="purpose" placeholder="例）生活費／貯金／学費 など" />
 </div>
 </div>
@@ -360,20 +425,21 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- プロフィール -->
 <section class="card gold">
-<h2>プロフィール（お店のページ用）</h2>
+<h2>プロフィール（お店のページ用） <span class="sec-note sec-note-opt">すべて任意 ・ 空欄OK</span></h2>
 <div class="body">
+<p class="optional-note">決まっていないところは空欄で大丈夫です。あとで相談して決められます。</p>
 <div class="row2">
 <div class="field">
-<label for="genji">源氏名</label>
+<label for="genji">源氏名<span class="opt">任意</span></label>
 <input type="text" id="genji" placeholder="例）はな" />
 </div>
 <div class="field">
-<label for="pageAge">年齢</label>
+<label for="pageAge">年齢<span class="opt">任意</span></label>
 <input type="number" id="pageAge" inputmode="numeric" min="18" max="99" placeholder="例）24" />
 </div>
 </div>
 <div class="field">
-<span class="flabel">身長・3サイズ（cm）</span>
+<span class="flabel">身長・3サイズ（cm）<span class="opt">任意</span></span>
 <div class="sizes">
 <div class="mini field">
 <label for="height">身長</label>
@@ -394,7 +460,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 </div>
 <div class="field">
-<span class="flabel" id="bloodLabel">血液型</span>
+<span class="flabel" id="bloodLabel">血液型<span class="opt">任意</span></span>
 <div class="chips" role="group" aria-labelledby="bloodLabel">
 <button type="button" class="chip" data-single="blood" aria-pressed="false">A型</button>
 <button type="button" class="chip" data-single="blood" aria-pressed="false">B型</button>
@@ -404,41 +470,41 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 </div>
 <div class="field">
-<label for="from">出身地</label>
+<label for="from">出身地<span class="opt">任意</span></label>
 <input type="text" id="from" placeholder="例）東京都" />
 </div>
 <div class="row2">
 <div class="field">
-<label for="hobby">趣味</label>
+<label for="hobby">趣味<span class="opt">任意</span></label>
 <input type="text" id="hobby" placeholder="例）映画鑑賞" />
 </div>
 <div class="field">
-<label for="skill">特技</label>
+<label for="skill">特技<span class="opt">任意</span></label>
 <input type="text" id="skill" placeholder="例）料理" />
 </div>
 </div>
 <div class="field">
-<label for="charm">チャームポイント</label>
+<label for="charm">チャームポイント<span class="opt">任意</span></label>
 <input type="text" id="charm" placeholder="例）笑顔" />
 </div>
 <div class="field">
-<label for="food">好きな食べ物</label>
+<label for="food">好きな食べ物<span class="opt">任意</span></label>
 <input type="text" id="food" placeholder="例）ラーメン" />
 </div>
 <div class="field">
-<label for="catchcopy">キャッチコピー</label>
+<label for="catchcopy">キャッチコピー<span class="opt">任意</span></label>
 <input type="text" id="catchcopy" placeholder="あなたを表す一言" />
 </div>
 <div class="field">
-<label for="intro">自己紹介</label>
+<label for="intro">自己紹介<span class="opt">任意</span></label>
 <textarea id="intro" placeholder="自己紹介を書いてください"></textarea>
 </div>
 <div class="field">
-<label for="message">お客様へ一言</label>
+<label for="message">お客様へ一言<span class="opt">任意</span></label>
 <textarea id="message" placeholder="お客様へのメッセージ"></textarea>
 </div>
 <div class="field">
-<label for="area">活動エリア</label>
+<label for="area">活動エリア<span class="opt">任意</span></label>
 <input type="text" id="area" placeholder="例）池袋・新宿エリア" />
 </div>
 </div>
@@ -446,25 +512,26 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- 銀行口座 -->
 <section class="card gold">
-<h2>銀行口座（お給料の振込先）</h2>
+<h2>銀行口座（お給料の振込先） <span class="sec-note sec-note-opt">すべて任意 ・ あとでもOK</span></h2>
 <div class="body">
+<p class="optional-note">今わからなければ空欄で大丈夫です。決まってからでも伝えられます。</p>
 <div class="row2">
 <div class="field">
-<label for="bankName">銀行名</label>
+<label for="bankName">銀行名<span class="opt">任意</span></label>
 <input type="text" id="bankName" placeholder="例）〇〇銀行" />
 </div>
 <div class="field">
-<label for="bankBranch">支店名</label>
+<label for="bankBranch">支店名<span class="opt">任意</span></label>
 <input type="text" id="bankBranch" placeholder="例）池袋支店" />
 </div>
 </div>
 <div class="field">
-<label for="bankNum">口座番号</label>
+<label for="bankNum">口座番号<span class="opt">任意</span></label>
 <input type="text" id="bankNum" inputmode="numeric" maxlength="8" placeholder="例）1234567" />
 <p class="hint">数字のみ・最大8ケタ</p>
 </div>
 <div class="field">
-<label for="bankHolder">口座名義（カナ）</label>
+<label for="bankHolder">口座名義（カナ）<span class="opt">任意</span></label>
 <input type="text" id="bankHolder" placeholder="例）ヤマダ ハナコ" />
 </div>
 </div>
@@ -472,10 +539,10 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- 備考 -->
 <section class="card">
-<h2>備考</h2>
+<h2>備考 <span class="sec-note sec-note-opt">任意 ・ 空欄OK</span></h2>
 <div class="body">
 <div class="field">
-<label for="memo">伝えたいこと・質問など</label>
+<label for="memo">伝えたいこと・質問など<span class="opt">任意</span></label>
 <textarea id="memo" placeholder="自由に書いてください"></textarea>
 </div>
 </div>
@@ -494,6 +561,8 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 <p class="sheet-hint">お店に渡すときは、このシートのスクリーンショットをLINEやメールで送ってください。ブラウザの共有・印刷メニューから印刷すると、このシートだけが印刷／PDF保存できます。</p>
 </div>
 </div>
+
+<div class="req-status is-pending" id="reqStatus" aria-live="polite">必須は <strong>あと3つ</strong> です<span class="dots" aria-hidden="true">○○○</span><br><span style="font-weight:400; font-size:13px;">本名・生年月日・電話番号を入れると送信できます。その他は空欄でもOKです。</span></div>
 
 <div class="actions">
 <a class="btn btn-line" id="sendLine" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">LINEで送る</a>
@@ -745,6 +814,25 @@ h += '</table>';
 $("sheet").innerHTML = h;
 }
 
+function updateReqStatus() {
+var box = $("reqStatus");
+if (!box) return;
+var checks = [
+{ ok: !!val("honmei"), label: "本名" },
+{ ok: isBirthValid(), label: "生年月日" },
+{ ok: !!val("tel"), label: "電話番号" }
+];
+var done = checks.filter(function (c) { return c.ok; }).length;
+var left = checks.filter(function (c) { return !c.ok; });
+var dots = checks.map(function (c) { return c.ok ? "●" : "○"; }).join("");
+if (left.length === 0) {
+box.className = "req-status is-done";
+box.innerHTML = "✓ <strong>必須はすべて入力済みです</strong><span class=\"dots\" aria-hidden=\"true\">" + dots + "</span><br><span style=\"font-weight:400; font-size:13px;\">そのまま送信できます。その他の項目は空欄でもOKです。</span>";
+} else {
+box.className = "req-status is-pending";
+box.innerHTML = "必須は <strong>あと" + left.length + "つ</strong> です<span class=\"dots\" aria-hidden=\"true\">" + dots + "</span><br><span style=\"font-weight:400; font-size:13px;\">あと " + left.map(function (c) { return c.label; }).join("・") + " を入れると送信できます。その他は空欄でもOKです。</span>";
+}
+}
 function refreshPreview() {
 var msg = buildMessage();
 $("previewText").textContent = msg;
@@ -752,6 +840,7 @@ $("sendLine").href = "https://line.me/R/msg/text/?" + encodeURIComponent(msg);
 var subject = "ぽっちゃりパンダ 面接フォーム" + (val("honmei")? "（" + val("honmei") + "）": "");
 $("sendMail").href = "mailto:job@pp-panda.jp?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
 buildSheet();
+updateReqStatus();
 }
 
 // live preview on any input
