@@ -339,7 +339,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 <header class="hero">
 <div class="panda" aria-hidden="true">🐼</div>
 <h1>ぽっちゃりパンダ</h1>
-<p>面接フォーム ― できるだけ全部の項目に入力してください</p>
+<p>面接フォーム</p>
 </header>
 
 <div class="wrap">
@@ -347,7 +347,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 <p class="guide-title">入力のお願い</p>
 <ul>
 <li><span class="req">必須</span><span><strong>本名・生年月日・電話番号</strong>は必ず入力してください（この3つがないと送信できません）</span></li>
-<li><span>その他の項目も、<strong>できるだけ全部</strong>ご記入ください。お店のページ作りや、お給料の振込に使います</span></li>
+<li><span>入力いただいた内容は、お店のページ作りやお給料の振込に使います</span></li>
 </ul>
 <p class="guide-note">どうしてもわからない項目があったら、空欄のままでも送信はできます。面接のときに一緒に確認しましょう。</p>
 </div>
@@ -398,9 +398,9 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- 応募について -->
 <section class="card">
-<h2>応募について <span class="sec-note sec-note-opt">できるだけ全部</span></h2>
+<h2>応募について</h2>
 <div class="body">
-<p class="optional-note">お店選びの参考にします。できるだけ全部、選んだり書いたりしてください。</p>
+<p class="optional-note">お店選びの参考にします。</p>
 <div class="field">
 <span class="flabel" id="siteLabel">見たサイト（1つ選んでください）</span>
 <div class="chips" role="group" aria-labelledby="siteLabel" id="siteChips">
@@ -461,7 +461,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- プロフィール -->
 <section class="card gold">
-<h2>プロフィール（お店のページ用） <span class="sec-note sec-note-opt">できるだけ全部</span></h2>
+<h2>プロフィール（お店のページ用）</h2>
 <div class="body">
 <p class="optional-note">お店のページに載せる内容です。決まっていないところも、思いつく範囲で書いてください。あとで相談して決められます。</p>
 <div class="row2">
@@ -548,9 +548,9 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 
 <!-- 銀行口座 -->
 <section class="card gold">
-<h2>銀行口座（お給料の振込先） <span class="sec-note sec-note-opt">できるだけ全部</span></h2>
+<h2>銀行口座（お給料の振込先）</h2>
 <div class="body">
-<p class="optional-note">お給料の振込先です。できるだけ全部ご記入ください。</p>
+<p class="optional-note">お給料の振込先です。</p>
 <div class="row2">
 <div class="field">
 <label for="bankName">銀行名</label>
@@ -598,7 +598,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 </div>
 
-<div class="req-status is-pending" id="reqStatus" aria-live="polite">必須は <strong>あと3つ</strong> です<span class="dots" aria-hidden="true">○○○</span><br><span style="font-weight:400; font-size:13px;">本名・生年月日・電話番号を入れると送信できます。その他の項目も、できるだけ全部ご記入ください。</span></div>
+<div class="req-status is-pending" id="reqStatus" aria-live="polite">必須は <strong>あと3つ</strong> です<span class="dots" aria-hidden="true">○○○</span><br><span style="font-weight:400; font-size:13px;">本名・生年月日・電話番号を入れると送信できます。</span></div>
 
 <div class="actions">
 <a class="btn btn-line" id="sendLine" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">LINEで送る</a>
@@ -613,7 +613,7 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 <div class="confirm-overlay" id="confirmOverlay" hidden>
 <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
 <p class="confirm-title" id="confirmTitle">未入力の項目があります</p>
-<p class="confirm-text" id="confirmText">下記の項目が空欄です。できるだけ全部の入力をお願いしています。戻って入力するか、このまま送るか選んでください。</p>
+<p class="confirm-text" id="confirmText">下記の項目が空欄です。戻って入力するか、このまま送るか選んでください。</p>
 <ul class="confirm-list" id="confirmList"></ul>
 <div class="confirm-actions">
 <button type="button" class="btn btn-back" id="confirmBack">戻って入力する</button>
@@ -875,10 +875,10 @@ var left = checks.filter(function (c) { return !c.ok; });
 var dots = checks.map(function (c) { return c.ok ? "●" : "○"; }).join("");
 if (left.length === 0) {
 box.className = "req-status is-done";
-box.innerHTML = "✓ <strong>必須はすべて入力済みです</strong><span class=\"dots\" aria-hidden=\"true\">" + dots + "</span><br><span style=\"font-weight:400; font-size:13px;\">そのまま送信できます。その他の項目も、できるだけ全部ご記入ください。</span>";
+box.innerHTML = "✓ <strong>必須はすべて入力済みです</strong><span class=\"dots\" aria-hidden=\"true\">" + dots + "</span><br><span style=\"font-weight:400; font-size:13px;\">そのまま送信できます。</span>";
 } else {
 box.className = "req-status is-pending";
-box.innerHTML = "必須は <strong>あと" + left.length + "つ</strong> です<span class=\"dots\" aria-hidden=\"true\">" + dots + "</span><br><span style=\"font-weight:400; font-size:13px;\">あと " + left.map(function (c) { return c.label; }).join("・") + " を入れると送信できます。その他の項目も、できるだけ全部ご記入ください。</span>";
+box.innerHTML = "必須は <strong>あと" + left.length + "つ</strong> です<span class=\"dots\" aria-hidden=\"true\">" + dots + "</span><br><span style=\"font-weight:400; font-size:13px;\">あと " + left.map(function (c) { return c.label; }).join("・") + " を入れると送信できます。</span>";
 }
 }
 function refreshPreview() {
