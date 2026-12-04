@@ -265,9 +265,10 @@ header.hero, form, details.preview, .actions, footer.note, .top-errors, .btn-she
 </div>
 <div class="field">
 <label for="birth">生年月日<span class="req">必須</span></label>
-<input type="date" id="birth" />
+<input type="text" id="birth" inputmode="numeric" autocomplete="bday" maxlength="8" placeholder="例）19801001" />
+<p class="hint">数字8ケタで入力してください（西暦・月・日）。例：1980年10月1日生まれ → 19801001 ／ 日がわからない場合は末尾を00にできます（例：19801000）</p>
 <p class="age-note" id="ageNote"></p>
-<p class="err-msg" data-err="birth">生年月日を入力してください</p>
+<p class="err-msg" data-err="birth">生年月日を数字8ケタで入力してください（例：19801001）</p>
 </div>
 <div class="field">
 <label for="tel">電話番号<span class="req">必須</span></label>
@@ -537,23 +538,57 @@ refreshPreview();
 });
 });
 
-// ---- age from birthdate ----
+// ---- birthdate: 8-digit numeric input (YYYYMMDD, e.g. 19801001) ----
+// Day may be 00 when unknown (e.g. 19801000 = Oct 1980, day unknown).
+function parseBirth() {
+var digits = $("birth").value.replace(/[^0-9]/g, "");
+if (digits.length !== 8) return null;
+var y = Number(digits.slice(0, 4));
+var mo = Number(digits.slice(4, 6));
+var d = Number(digits.slice(6, 8));
+var nowY = new Date().getFullYear();
+if (y < 1900 || y > nowY) return null;
+if (mo < 1 || mo > 12) return null;
+if (d < 0 || d > 31) return null;
+if (d > 0) {
+var chk = new Date(y, mo - 1, d);
+if (chk.getFullYear() !== y || chk.getMonth() !== mo - 1 || chk.getDate() !== d) return null;
+}
+return { y: y, m: mo, d: d, digits: digits };
+}
+function isBirthValid() { return !!parseBirth(); }
+function formatBirth(p) {
+if (!p) return "";
+if (p.d === 0) return p.y + "年" + p.m + "月";
+return p.y + "年" + p.m + "月" + p.d + "日";
+}
 function calcAge() {
-var v = $("birth").value;
 var note = $("ageNote");
-if (!v) { note.textContent = ""; return "";}
-var b = new Date(v + "T00:00:00");
-if (isNaN(b.getTime())) { note.textContent = ""; return "";}
+var raw = $("birth").value.replace(/[^0-9]/g, "");
+if (!raw) { note.textContent = ""; return ""; }
+var p = parseBirth();
+if (!p) {
+if (raw.length === 8) note.textContent = "日付を確認してください（例：19801001）";
+else note.textContent = "";
+return "";
+}
 var now = new Date();
-var age = now.getFullYear() - b.getFullYear();
-var m = now.getMonth() - b.getMonth();
-if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
-if (age < 0 || age > 120) { note.textContent = ""; return "";}
-note.innerHTML = "現在の年齢：<strong>" + age + "歳</strong>";
+var age = now.getFullYear() - p.y;
+var birthDay = p.d === 0 ? 1 : p.d;
+var mdiff = now.getMonth() - (p.m - 1);
+if (mdiff < 0 || (mdiff === 0 && now.getDate() < birthDay)) age--;
+if (age < 0 || age > 120) { note.textContent = ""; return ""; }
+note.innerHTML = formatBirth(p) + " ・ 現在の年齢：<strong>" + age + "歳</strong>" + (p.d === 0 ? "（日が未入力のため目安）" : "");
 return String(age);
 }
-$("birth").addEventListener("change", function () { calcAge(); refreshPreview();});
-$("birth").addEventListener("input", function () { calcAge(); refreshPreview();});
+$("birth").addEventListener("input", function () {
+var el = $("birth");
+var digits = el.value.replace(/[^0-9]/g, "").slice(0, 8);
+if (el.value !== digits) el.value = digits;
+calcAge();
+refreshPreview();
+});
+$("birth").addEventListener("change", function () { calcAge(); refreshPreview(); });
 
 // ---- bank number: digits only, max 8 ----
 var bankNum = $("bankNum"), lastBank = "";
@@ -575,9 +610,11 @@ lines.push("");
 lines.push("■基本情報");
 var age = calcAge();
 if (val("honmei")) lines.push("本名：" + val("honmei"));
-if (val("birth")) {
-var p = val("birth").split("-");
-lines.push("生年月日：" + p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日" + (age? "（" + age + "歳）": ""));
+var birthP = parseBirth();
+if (birthP) {
+lines.push("生年月日：" + formatBirth(birthP) + (age? "（" + age + "歳）": ""));
+} else if (val("birth")) {
+lines.push("生年月日：" + val("birth"));
 }
 if (val("tel")) lines.push("電話番号：" + val("tel"));
 if (val("mail")) lines.push("メアド：" + val("mail"));
@@ -654,9 +691,11 @@ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]
 function buildSheet() {
 var age = calcAge();
 var birthTxt = "";
-if (val("birth")) {
-var p = val("birth").split("-");
-birthTxt = p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日" + (age? "（" + age + "歳）": "");
+var birthP2 = parseBirth();
+if (birthP2) {
+birthTxt = formatBirth(birthP2) + (age? "（" + age + "歳）": "");
+} else if (val("birth")) {
+birthTxt = val("birth");
 }
 var now = new Date();
 var today = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日";
@@ -726,7 +765,7 @@ function validate() {
 var missing = [];
 [["honmei", "本名"], ["birth", "生年月日"], ["tel", "電話番号"]].forEach(function (pair) {
 var el = $(pair[0]);
-var bad =!el.value.trim();
+var bad = pair[0] === "birth" ? !isBirthValid() : !el.value.trim();
 el.classList.toggle("invalid", bad);
 var msg = document.querySelector('[data-err="' + pair[0] + '"]');
 if (msg) msg.classList.toggle("show", bad);
@@ -744,7 +783,8 @@ return true;
 }
 ["honmei", "birth", "tel"].forEach(function (id) {
 $(id).addEventListener("input", function () {
-if ($(id).value.trim()) {
+var ok = id === "birth" ? isBirthValid() : !!$(id).value.trim();
+if (ok) {
 $(id).classList.remove("invalid");
 var msg = document.querySelector('[data-err="' + id + '"]');
 if (msg) msg.classList.remove("show");
